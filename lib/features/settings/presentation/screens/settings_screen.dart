@@ -166,6 +166,32 @@ class SettingsScreen extends ConsumerWidget {
                         .setNotificationsEnabled(enabled),
                   ),
                 ),
+                // Privacy Policy
+                WsCard(
+                  onTap: () => context.push(AppRoutes.privacy),
+                  child: Row(
+                    children: [
+                      const WsIconBadge(icon: Icons.privacy_tip_outlined),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Privacy Policy & Security',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            Text(
+                              'How we protect your privacy and keep data minimal.',
+                              style: theme.textTheme.bodyMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: AppSpacing.lg),
 
                 if (authState.isAuthenticated)
