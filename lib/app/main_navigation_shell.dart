@@ -71,6 +71,11 @@ class MainNavigationShell extends StatelessWidget {
           title: const WomenScopeLogo(size: 34),
           actions: [
             IconButton(
+              tooltip: 'Search',
+              icon: const Icon(Icons.search_rounded),
+              onPressed: () => context.push(AppRoutes.search),
+            ),
+            IconButton(
               tooltip: 'Settings',
               icon: const Icon(Icons.settings_outlined),
               onPressed: () => context.push(AppRoutes.settings),

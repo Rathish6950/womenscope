@@ -11,6 +11,7 @@ import '../features/learn/presentation/screens/learn_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/profile/presentation/screens/profile_screen.dart';
 import '../features/saved/presentation/screens/saved_screen.dart';
+import '../features/search/presentation/screens/search_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
 import '../features/splash/presentation/screens/splash_screen.dart';
 import 'main_navigation_shell.dart';
@@ -28,6 +29,7 @@ class AppRoutes {
   static const String learn = '/learn';
   static const String saved = '/saved';
   static const String profile = '/profile';
+  static const String search = '/search';
   static const String settings = '/settings';
 }
 
@@ -121,6 +123,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.search,
+        name: 'search',
+        builder: (context, state) => const SearchScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,
