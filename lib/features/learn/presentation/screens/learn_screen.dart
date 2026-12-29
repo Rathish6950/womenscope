@@ -7,6 +7,7 @@ import '../../../../core/widgets/ws_responsive_container.dart';
 import '../../../articles/data/legal_articles_data.dart';
 import '../../../articles/presentation/screens/legal_article_detail_screen.dart';
 import '../../../guidance/presentation/screens/practical_guidance_screen.dart';
+import '../../../scenarios/presentation/screens/scenarios_screen.dart';
 
 class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
@@ -48,6 +49,37 @@ class LearnScreen extends StatelessWidget {
                         const SizedBox(height: AppSpacing.xxs),
                         Text(
                           'Step-by-step: documenting, reporting, and finding legal aid.',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            WsCard(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ScenariosScreen(),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const WsIconBadge(icon: Icons.people_outline_rounded),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Real-Life Situations',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          'Non-judgmental scenarios with rights and safe next steps.',
                           style: theme.textTheme.bodyMedium,
                         ),
                       ],
