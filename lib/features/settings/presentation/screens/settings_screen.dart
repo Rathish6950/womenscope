@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/localization/app_locale.dart';
+import '../../../../core/preferences/app_preferences_provider.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/ws_buttons.dart';
 import '../../../../core/widgets/ws_card.dart';
@@ -17,6 +18,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedLanguage = ref.watch(appLocaleProvider);
+    final prefs = ref.watch(appPreferencesProvider);
     final authState = ref.watch(authProvider);
     final strings = AppStrings(selectedLanguage);
     final theme = Theme.of(context);
@@ -31,58 +33,7 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                WsCard(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const WsIconBadge(icon: Icons.person_outline_rounded),
-                          const SizedBox(width: AppSpacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  authState.isAuthenticated
-                                      ? (authState.user?.name ?? 'Member')
-                                      : 'Guest Mode',
-                                  style: theme.textTheme.titleMedium,
-                                ),
-                                const SizedBox(height: AppSpacing.xxs),
-                                Text(
-                                  authState.isAuthenticated
-                                      ? (authState.user?.email ?? '')
-                                      : 'Browsing public legal information privately.',
-                                  style: theme.textTheme.bodyMedium,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      if (authState.isAuthenticated)
-                        WsSecondaryButton(
-                          label: 'Sign Out',
-                          icon: Icons.logout_rounded,
-                          onPressed: () async {
-                            await ref.read(authProvider.notifier).signOut();
-                            if (context.mounted) {
-                              context.go(AppRoutes.login);
-                            }
-                          },
-                        )
-                      else
-                        WsPrimaryButton(
-                          label: 'Sign In / Create Account',
-                          icon: Icons.login_rounded,
-                          onPressed: () => context.go(AppRoutes.login),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
+                // Language
                 WsCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,7 +50,6 @@ class SettingsScreen extends ConsumerWidget {
                                   strings.languageLabel,
                                   style: theme.textTheme.titleMedium,
                                 ),
-                                const SizedBox(height: AppSpacing.xxs),
                                 Text(
                                   strings.languageSubtitle,
                                   style: theme.textTheme.bodyMedium,
@@ -109,7 +59,7 @@ class SettingsScreen extends ConsumerWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: AppSpacing.md),
+                      const SizedBox(height: AppSpacing.xs),
                       ...AppLanguage.values.map(
                         (language) => RadioListTile<AppLanguage>(
                           value: language,
@@ -128,6 +78,111 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Theme
+                WsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const WsIconBadge(icon: Icons.palette_outlined),
+                          const SizedBox(width: AppSpacing.md),
+                          Text('Appearance', style: theme.textTheme.titleMedium),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      SegmentedButton<ThemeMode>(
+                        segments: const [
+                          ButtonSegment(
+                            value: ThemeMode.system,
+                            label: Text('System'),
+                          ),
+                          ButtonSegment(
+                            value: ThemeMode.light,
+                            label: Text('Light'),
+                          ),
+                          ButtonSegment(
+                            value: ThemeMode.dark,
+                            label: Text('Dark'),
+                          ),
+                        ],
+                        selected: {prefs.themeMode},
+                        onSelectionChanged: (modes) => ref
+                            .read(appPreferencesProvider.notifier)
+                            .setThemeMode(modes.first),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Text Size
+                WsCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const WsIconBadge(icon: Icons.text_fields_rounded),
+                          const SizedBox(width: AppSpacing.md),
+                          Expanded(
+                            child: Text(
+                              'Text Size (${(prefs.textScale * 100).round()}%)',
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Slider(
+                        value: prefs.textScale,
+                        min: 0.9,
+                        max: 1.3,
+                        divisions: 4,
+                        label: '${(prefs.textScale * 100).round()}%',
+                        onChanged: (value) => ref
+                            .read(appPreferencesProvider.notifier)
+                            .setTextScale(value),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+
+                // Notifications
+                WsCard(
+                  child: SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    secondary:
+                        const WsIconBadge(icon: Icons.notifications_outlined),
+                    title: const Text('Helpful Reminders'),
+                    subtitle: const Text(
+                      'Receive occasional learning tips and official law update alerts.',
+                    ),
+                    value: prefs.notificationsEnabled,
+                    onChanged: (enabled) => ref
+                        .read(appPreferencesProvider.notifier)
+                        .setNotificationsEnabled(enabled),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+
+                if (authState.isAuthenticated)
+                  WsSecondaryButton(
+                    label: 'Sign Out',
+                    icon: Icons.logout_rounded,
+                    onPressed: () async {
+                      await ref.read(authProvider.notifier).signOut();
+                      if (context.mounted) context.go(AppRoutes.login);
+                    },
+                  )
+                else
+                  WsPrimaryButton(
+                    label: 'Sign In / Create Account',
+                    icon: Icons.login_rounded,
+                    onPressed: () => context.go(AppRoutes.login),
+                  ),
               ],
             ),
           ),
