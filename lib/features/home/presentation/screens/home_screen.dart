@@ -211,7 +211,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     icon: Icons.emergency_outlined,
                     label: 'Emergency',
                     color: AppColors.error,
-                    onTap: () => _showEmergencySheet(context),
+                    onTap: () => context.push(AppRoutes.emergency),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.xs),

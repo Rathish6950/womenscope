@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/signup_screen.dart';
+import '../features/emergency/presentation/screens/emergency_support_screen.dart';
 import '../features/explore/presentation/screens/explore_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/learn/presentation/screens/learn_screen.dart';
@@ -30,6 +31,7 @@ class AppRoutes {
   static const String saved = '/saved';
   static const String profile = '/profile';
   static const String search = '/search';
+  static const String emergency = '/emergency';
   static const String settings = '/settings';
 }
 
@@ -128,6 +130,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.search,
         name: 'search',
         builder: (context, state) => const SearchScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.emergency,
+        name: 'emergency',
+        builder: (context, state) => const EmergencySupportScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,
