@@ -35,7 +35,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(OnboardingScreen.completedPrefKey, true);
     if (!mounted) return;
-    context.go(AppRoutes.home);
+    context.go(AppRoutes.login);
   }
 
   void _onNext(int totalPages) {
