@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../app/router.dart';
 import '../../../../core/config/app_config.dart';
 import '../../../../core/responsive/responsive.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -70,6 +72,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return WsAdaptiveScaffold(
       appBar: AppBar(
         title: const WomenScopeLogo(size: 36),
+        actions: [
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push(AppRoutes.settings),
+          ),
+        ],
       ),
       destinations: _destinations,
       selectedIndex: _selectedIndex,
