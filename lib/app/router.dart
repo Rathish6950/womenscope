@@ -11,6 +11,7 @@ import '../features/home/presentation/screens/home_screen.dart';
 import '../features/learn/presentation/screens/learn_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../features/profile/presentation/screens/profile_screen.dart';
+import '../features/resources/presentation/screens/legal_resources_screen.dart';
 import '../features/saved/presentation/screens/saved_screen.dart';
 import '../features/search/presentation/screens/search_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
@@ -32,6 +33,7 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String search = '/search';
   static const String emergency = '/emergency';
+  static const String resources = '/resources';
   static const String settings = '/settings';
 }
 
@@ -135,6 +137,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.emergency,
         name: 'emergency',
         builder: (context, state) => const EmergencySupportScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.resources,
+        name: 'resources',
+        builder: (context, state) => const LegalResourcesScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,

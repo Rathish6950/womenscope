@@ -235,7 +235,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   child: _QuickActionTile(
                     icon: Icons.gavel_rounded,
                     label: 'Resources',
-                    onTap: () => context.go(AppRoutes.explore),
+                    onTap: () => context.push(AppRoutes.resources),
                   ),
                 ),
               ],
