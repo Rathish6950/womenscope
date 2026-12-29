@@ -7,6 +7,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/ws_card.dart';
 import '../../../../core/widgets/ws_icon_badge.dart';
 import '../../../../core/widgets/ws_responsive_container.dart';
+import '../../../indian_laws/presentation/screens/indian_laws_screen.dart';
 import '../../../legal_rights/data/legal_rights_data.dart';
 import '../../../legal_rights/presentation/screens/legal_right_detail_screen.dart';
 
@@ -83,6 +84,41 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                   : null,
               elevation: const WidgetStatePropertyAll(0),
               onChanged: (value) => setState(() => _query = value),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            WsCard(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const IndianLawsScreen(),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const WsIconBadge(icon: Icons.account_balance_rounded),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isTamil
+                              ? 'இந்திய சட்டங்கள் & பிரிவுகள்'
+                              : 'Indian Laws & Legal Provisions',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          isTamil
+                              ? 'அரசியலமைப்பு, PWDVA, POSH, BNS, BNSS'
+                              : 'Constitution, PWDVA 2005, POSH 2013, BNS & BNSS 2023',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             if (filtered.isEmpty)
