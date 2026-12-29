@@ -6,6 +6,7 @@ import '../../../../core/widgets/ws_icon_badge.dart';
 import '../../../../core/widgets/ws_responsive_container.dart';
 import '../../../articles/data/legal_articles_data.dart';
 import '../../../articles/presentation/screens/legal_article_detail_screen.dart';
+import '../../../guidance/presentation/screens/practical_guidance_screen.dart';
 
 class LearnScreen extends StatelessWidget {
   const LearnScreen({super.key});
@@ -26,6 +27,37 @@ class LearnScreen extends StatelessWidget {
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.lg),
+            WsCard(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const PracticalGuidanceScreen(),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const WsIconBadge(icon: Icons.checklist_rounded),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Practical Legal Guidance',
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          'Step-by-step: documenting, reporting, and finding legal aid.',
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right_rounded),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
             ...LegalArticlesData.articles.map(
               (article) => Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.sm),
