@@ -1,52 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/localization/app_locale.dart';
 import '../core/widgets/womenscope_logo.dart';
 import '../core/widgets/ws_adaptive_scaffold.dart';
 import 'router.dart';
 
 /// Shared adaptive shell hosting the 5 primary WomenScope sections
-/// while preserving each tab's state via [StatefulNavigationShell].
-class MainNavigationShell extends StatelessWidget {
+/// with localized navigation labels and preserved tab state.
+class MainNavigationShell extends ConsumerWidget {
   const MainNavigationShell({
     super.key,
     required this.navigationShell,
   });
 
   final StatefulNavigationShell navigationShell;
-
-  static const List<WsNavDestination> _destinations = [
-    WsNavDestination(
-      label: 'Home',
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
-      semanticLabel: 'Home dashboard',
-    ),
-    WsNavDestination(
-      label: 'Explore',
-      icon: Icons.explore_outlined,
-      selectedIcon: Icons.explore_rounded,
-      semanticLabel: 'Explore legal topics',
-    ),
-    WsNavDestination(
-      label: 'Learn',
-      icon: Icons.menu_book_outlined,
-      selectedIcon: Icons.menu_book_rounded,
-      semanticLabel: 'Learn with guided modules',
-    ),
-    WsNavDestination(
-      label: 'Saved',
-      icon: Icons.bookmark_border_rounded,
-      selectedIcon: Icons.bookmark_rounded,
-      semanticLabel: 'Saved bookmarks and resources',
-    ),
-    WsNavDestination(
-      label: 'Profile',
-      icon: Icons.person_outline_rounded,
-      selectedIcon: Icons.person_rounded,
-      semanticLabel: 'Profile and settings',
-    ),
-  ];
 
   void _onDestinationSelected(int index) {
     navigationShell.goBranch(
@@ -56,8 +25,43 @@ class MainNavigationShell extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final language = ref.watch(appLocaleProvider);
+    final strings = AppStrings(language);
     final isOnHome = navigationShell.currentIndex == 0;
+
+    final destinations = [
+      WsNavDestination(
+        label: strings.navHome,
+        icon: Icons.home_outlined,
+        selectedIcon: Icons.home_rounded,
+        semanticLabel: strings.navHome,
+      ),
+      WsNavDestination(
+        label: strings.navExplore,
+        icon: Icons.explore_outlined,
+        selectedIcon: Icons.explore_rounded,
+        semanticLabel: strings.navExplore,
+      ),
+      WsNavDestination(
+        label: strings.navLearn,
+        icon: Icons.menu_book_outlined,
+        selectedIcon: Icons.menu_book_rounded,
+        semanticLabel: strings.navLearn,
+      ),
+      WsNavDestination(
+        label: strings.navSaved,
+        icon: Icons.bookmark_border_rounded,
+        selectedIcon: Icons.bookmark_rounded,
+        semanticLabel: strings.navSaved,
+      ),
+      WsNavDestination(
+        label: strings.navProfile,
+        icon: Icons.person_outline_rounded,
+        selectedIcon: Icons.person_rounded,
+        semanticLabel: strings.navProfile,
+      ),
+    ];
 
     return PopScope(
       canPop: isOnHome,
@@ -71,18 +75,18 @@ class MainNavigationShell extends StatelessWidget {
           title: const WomenScopeLogo(size: 34),
           actions: [
             IconButton(
-              tooltip: 'Search',
+              tooltip: strings.search,
               icon: const Icon(Icons.search_rounded),
               onPressed: () => context.push(AppRoutes.search),
             ),
             IconButton(
-              tooltip: 'Settings',
+              tooltip: strings.settingsTitle,
               icon: const Icon(Icons.settings_outlined),
               onPressed: () => context.push(AppRoutes.settings),
             ),
           ],
         ),
-        destinations: _destinations,
+        destinations: destinations,
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: _onDestinationSelected,
         body: navigationShell,
